@@ -12,7 +12,7 @@ COPY *.go ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w" -o /speedtest-exporter .
 
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS speedtest
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS speedtest
 
 ARG SPEEDTEST_VERSION=1.2.0
 ARG TARGETARCH
@@ -28,7 +28,7 @@ RUN case "$TARGETARCH" in \
     echo "${sha256}  /tmp/speedtest.tgz" | sha256sum -c - && \
     tar xzf /tmp/speedtest.tgz -C /tmp speedtest
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 COPY --from=speedtest /tmp/speedtest /usr/local/bin/speedtest
 COPY --from=build /speedtest-exporter /usr/local/bin/speedtest-exporter
