@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.2](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.1...v2.2.2) (2026-12-10)
+
+
+### Miscellaneous
+
+* **deps:** update alpine docker tag to v3.25 ([974d422](https://github.com/szpaczyna/speedtest-exporter/commit/974d4225fab4408db48a7fa43f478c28180aaf16))
+* **deps:** update alpine docker tag to v3.25 ([0ae4c54](https://github.com/szpaczyna/speedtest-exporter/commit/0ae4c54eb77ff8dd94f44965d69971fab2ac22a2))
+* **deps:** update googleapis/release-please-action action to v5.0.2 ([3b0b430](https://github.com/szpaczyna/speedtest-exporter/commit/3b0b430279f7827fce984e8b76bf1e7374f7e41c))
+* **deps:** update googleapis/release-please-action action to v5.0.2 ([222a5f3](https://github.com/szpaczyna/speedtest-exporter/commit/222a5f301ef0b70c13b69f6b6bf3940542248369))
+* **deps:** update grafana/grafana docker tag to v13.4.0 ([3a31ae6](https://github.com/szpaczyna/speedtest-exporter/commit/3a31ae64caf15d47590421ba7cfe51695c26c10d))
+* **deps:** update grafana/grafana docker tag to v13.4.0 ([3087e18](https://github.com/szpaczyna/speedtest-exporter/commit/3087e181e366a002d2e2cb317b9ee6f4587956f9))
+
 ## [2.2.1](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.0...v2.2.1) (2026-11-28)
 
 
