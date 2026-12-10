@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Release Please - Create PR or GitHub Release
         id: release
-        uses: googleapis/release-please-action@v5.0.0
+        uses: googleapis/release-please-action@v5.0.2
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
