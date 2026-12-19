@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.3](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.2...v2.2.3) (2026-12-19)
+
+
+### Miscellaneous
+
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#21](https://github.com/szpaczyna/speedtest-exporter/issues/21)) ([68daad2](https://github.com/szpaczyna/speedtest-exporter/commit/68daad21ff879be02982266ae1d3ea0b2a4c15f0))
+* **deps:** update prom/prometheus docker tag to v3.17.0 ([#20](https://github.com/szpaczyna/speedtest-exporter/issues/20)) ([3f91842](https://github.com/szpaczyna/speedtest-exporter/commit/3f91842aaef71fafb08ac69b6e719ab2b6fafb2e))
+
 ## [2.2.2](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.1...v2.2.2) (2026-12-10)
 
 
