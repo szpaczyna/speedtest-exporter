@@ -1,5 +1,7 @@
 # speedtest-exporter
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-shpaq-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/shpaq)
+
 Prometheus exporter in Go that runs the official [Ookla Speedtest CLI](https://www.speedtest.net/apps/cli) when scraped and serves the results on port 9469 at `/metrics`.
 
 ## Images
