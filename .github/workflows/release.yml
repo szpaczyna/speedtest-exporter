@@ -6,12 +6,16 @@ on:
       - main
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
 
 jobs:
   create-release-pr:
     runs-on: ubuntu-26.04
+    timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
@@ -27,12 +31,19 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  build-and-push:
+  test:
+    name: Test
     needs: create-release-pr
+    if: needs.create-release-pr.outputs.release_created == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/continuous-integration.yml
+
+  build-and-push:
+    needs: [create-release-pr, test]
     if: needs.create-release-pr.outputs.release_created == 'true'
     runs-on: ubuntu-26.04
     permissions:
-      # gh release edit appends the image links to the release notes.
       contents: write
       packages: write
     steps:
