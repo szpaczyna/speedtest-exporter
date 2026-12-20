@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.2.4](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.3...v2.2.4) (2026-12-20)
+
+
+### Miscellaneous
+
+* add Buy Me a Coffee funding link and badge ([#26](https://github.com/szpaczyna/speedtest-exporter/issues/26)) ([04706ff](https://github.com/szpaczyna/speedtest-exporter/commit/04706ff75567feb2a80b47ccb5e9bc5da0ac4f9e))
+
+
+### CI/CD
+
+* unify release-please, tests, and Renovate patch labels ([#23](https://github.com/szpaczyna/speedtest-exporter/issues/23)) ([11c8bfd](https://github.com/szpaczyna/speedtest-exporter/commit/11c8bfd385b38c095a4c19874d62ba0844d86e72))
+
+
+### Documentation
+
+* add AGENTS.md ([#25](https://github.com/szpaczyna/speedtest-exporter/issues/25)) ([407eed9](https://github.com/szpaczyna/speedtest-exporter/commit/407eed975fbb20c155799dd47fe9929e943164d4))
+
 ## [2.2.3](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.2...v2.2.3) (2026-12-19)
 
 
