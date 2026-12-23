@@ -85,3 +85,5 @@ The workflow needs the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository sec
 ## Deployment
 
 The Helm chart lives in [rpi-k3s](https://github.com/szpaczyna/rpi-k3s/tree/main/cluster/helm/speedtest).
+
+When the cached result is older than 10 minutes, a scrape runs a speed test and answers after up to 80 seconds. Use a TCP probe on port 9469 for health checks: an HTTP probe on `/metrics` starts a test and fails the usual 1-second probe timeout.
