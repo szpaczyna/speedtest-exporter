@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.5](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.4...v2.2.5) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update grafana/grafana docker tag to v13.4.1 ([#27](https://github.com/szpaczyna/speedtest-exporter/issues/27)) ([f045983](https://github.com/szpaczyna/speedtest-exporter/commit/f045983302044d3508c1be63e92d3d6d25aee90d))
+* retry a failed speedtest on the next scrape ([#28](https://github.com/szpaczyna/speedtest-exporter/issues/28)) ([02ce5f8](https://github.com/szpaczyna/speedtest-exporter/commit/02ce5f8b4a11f9c87dacb6627dc5b00f88e24955))
+
 ## [2.2.4](https://github.com/szpaczyna/speedtest-exporter/compare/v2.2.3...v2.2.4) (2026-12-20)
 
 
