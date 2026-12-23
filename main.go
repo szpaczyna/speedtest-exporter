@@ -75,17 +75,20 @@ func (c *collector) Describe(ch chan<- *prometheus.Desc) {
 func (c *collector) Collect(ch chan<- prometheus.Metric) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	// Extra scrapes reuse a recent result so they do not run into the Ookla rate limit.
+	// A recent successful result is reused so extra scrapes do not hit the Ookla rate limit; a failed run is retried on the next scrape.
 	if time.Since(c.finished) > c.minAge {
-		c.metrics = c.test()
-		c.finished = time.Now()
+		ms, ok := c.test()
+		c.metrics = ms
+		if ok {
+			c.finished = time.Now()
+		}
 	}
 	for _, m := range c.metrics {
 		ch <- m
 	}
 }
 
-func (c *collector) test() []prometheus.Metric {
+func (c *collector) test() ([]prometheus.Metric, bool) {
 	slog.Info("speedtest started")
 	start := time.Now()
 	ms, r, err := c.parse()
@@ -107,7 +110,7 @@ func (c *collector) test() []prometheus.Metric {
 	return append(ms,
 		prometheus.MustNewConstMetric(upDesc, prometheus.GaugeValue, up),
 		prometheus.MustNewConstMetric(durationDesc, prometheus.GaugeValue, duration.Seconds()),
-	)
+	), err == nil
 }
 
 func (c *collector) parse() ([]prometheus.Metric, *result, error) {

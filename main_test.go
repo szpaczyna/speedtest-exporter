@@ -125,6 +125,30 @@ func TestCollectConcurrent(t *testing.T) {
 	}
 }
 
+func TestCollectRetriesAfterFailure(t *testing.T) {
+	data := fixture(t)
+	var calls atomic.Int32
+	fail := true
+	c := &collector{minAge: time.Hour, run: func() ([]byte, error) {
+		calls.Add(1)
+		if fail {
+			return nil, errors.New("boom")
+		}
+		return data, nil
+	}}
+	testutil.CollectAndCount(c)
+	testutil.CollectAndCount(c)
+	if n := calls.Load(); n != 2 {
+		t.Fatalf("run called %d times after failures, want a retry per scrape", n)
+	}
+	fail = false
+	testutil.CollectAndCount(c)
+	testutil.CollectAndCount(c)
+	if n := calls.Load(); n != 3 {
+		t.Fatalf("run called %d times, want the successful result cached", n)
+	}
+}
+
 func TestCollectMinAge(t *testing.T) {
 	data := fixture(t)
 	var calls int
